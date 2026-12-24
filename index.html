@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <meta name="description" content="KosKu — Aplikasi pencatat keuangan harian sederhana untuk anak kos.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KosKu">
+
+  <title>KosKu — Keuangan Anak Kos</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9.5" />
+            <path d="M9.5 15h5" />
+            <path d="M12 12.5v5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">KosKu</h1>
+          <p class="brand-subtitle">Keuangan harian anak kos</p>
+        </div>
+      </div>
+
+      <button type="button" id="install-btn" class="install-btn" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M5 21h14" />
+        </svg>
+        <span>Install</span>
+      </button>
+    </header>
+
+    <main class="app-main">
+      <!-- Kolom Kiri: Ringkasan & Form -->
+      <div class="primary-column">
+        <!-- Ringkasan Saldo -->
+        <section class="summary-section" aria-label="Ringkasan Saldo">
+          <div class="balance-card">
+            <div class="balance-header">
+              <span class="balance-label">Total Saldo</span>
+              <span id="balance-status" class="balance-status" aria-live="polite">Seimbang</span>
+            </div>
+            <p id="total-balance" class="balance-amount" aria-live="polite">Rp 0</p>
+            <div class="balance-accent-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card stat-income">
+              <div class="stat-top">
+                <span class="stat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14" />
+                    <path d="m6 13 6 6 6-6" />
+                  </svg>
+                </span>
+                <span class="stat-label">Total Pemasukan</span>
+              </div>
+              <p id="total-income" class="stat-amount">Rp 0</p>
+            </article>
+
+            <article class="stat-card stat-expense">
+              <div class="stat-top">
+                <span class="stat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19V5" />
+                    <path d="m6 11 6-6 6 6" />
+                  </svg>
+                </span>
+                <span class="stat-label">Total Pengeluaran</span>
+              </div>
+              <p id="total-expense" class="stat-amount">Rp 0</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Form Tambah Transaksi -->
+        <section class="card form-card" aria-labelledby="form-heading">
+          <h2 id="form-heading" class="section-title">Tambah Transaksi</h2>
+
+          <form id="transaction-form" novalidate>
+            <!-- Pilihan Jenis Transaksi -->
+            <fieldset class="type-fieldset">
+              <legend class="sr-only">Jenis Transaksi</legend>
+              <div class="type-toggle">
+                <label class="type-option expense-option">
+                  <input type="radio" name="type" value="pengeluaran" checked>
+                  <span>Pengeluaran</span>
+                </label>
+                <label class="type-option income-option">
+                  <input type="radio" name="type" value="pemasukan">
+                  <span>Pemasukan</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Judul / Keterangan -->
+            <div class="form-group">
+              <label for="title-input">Judul / Keterangan</label>
+              <input
+                type="text"
+                id="title-input"
+                name="title"
+                maxlength="60"
+                placeholder="Contoh: Makan siang, Uang bulanan, Listrik/WiFi"
+                autocomplete="off"
+                required
+              >
+            </div>
+
+            <!-- Nominal & Tanggal -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="amount-input">Jumlah Nominal</label>
+                <div class="currency-input">
+                  <span class="currency-prefix" aria-hidden="true">Rp</span>
+                  <input
+                    type="number"
+                    id="amount-input"
+                    name="amount"
+                    min="1"
+                    step="1"
+                    inputmode="numeric"
+                    placeholder="50000"
+                    required
+                  >
+                </div>
+                <p id="amount-preview" class="field-hint" aria-live="polite"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="date-input">Tanggal</label>
+                <input
+                  type="date"
+                  id="date-input"
+                  name="date"
+                  required
+                >
+              </div>
+            </div>
+
+            <!-- Kategori -->
+            <div class="form-group">
+              <label for="category-input">Kategori</label>
+              <div class="select-wrapper">
+                <select id="category-input" name="category" required>
+                  <option value="Makan & Minum">Makan &amp; Minum</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Kebutuhan Kos">Kebutuhan Kos</option>
+                  <option value="Hiburan">Hiburan</option>
+                  <option value="Uang Bulanan">Uang Bulanan</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+                <svg class="select-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
+            </div>
+
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+
+            <button type="submit" id="submit-btn" class="submit-btn is-expense">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              <span>Simpan Pengeluaran</span>
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Kolom Kanan: Daftar Riwayat Transaksi -->
+      <section class="card history-card" aria-labelledby="history-heading">
+        <div class="history-header">
+          <div class="history-title-wrap">
+            <h2 id="history-heading" class="section-title">Riwayat Transaksi</h2>
+            <span id="transaction-count" class="count-badge">0</span>
+          </div>
+        </div>
+
+        <!-- Filter Riwayat -->
+        <div class="filter-bar" role="tablist" aria-label="Filter jenis transaksi">
+          <button type="button" class="filter-btn is-active" data-filter="semua" role="tab" aria-selected="true">Semua</button>
+          <button type="button" class="filter-btn" data-filter="pemasukan" role="tab" aria-selected="false">Pemasukan</button>
+          <button type="button" class="filter-btn" data-filter="pengeluaran" role="tab" aria-selected="false">Pengeluaran</button>
+        </div>
+
+        <!-- Daftar Transaksi -->
+        <ul id="transaction-list" class="transaction-list" aria-live="polite"></ul>
+
+        <!-- Tampilan Kosong -->
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7h16" />
+              <path d="M6 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" />
+              <rect x="4" y="7" width="16" height="14" rx="2" />
+              <path d="M9 12h6" />
+              <path d="M9 16h4" />
+            </svg>
+          </div>
+          <p id="empty-title" class="empty-title">Belum ada transaksi</p>
+          <p id="empty-desc" class="empty-desc">Mulai catat pemasukan atau pengeluaran harianmu melalui form.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Notifikasi Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-message"></span>
+    <button type="button" id="toast-undo-btn" class="toast-undo-btn" hidden>Urungkan</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.error('Registrasi Service Worker gagal:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
