@@ -18,10 +18,10 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Header -->
-    <header class="app-header">
-      <div class="brand">
+  <div class="app-layout">
+    <!-- Sidebar Desktop -->
+    <aside class="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-brand">
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 10.5 12 3l9 7.5" />
@@ -31,195 +31,737 @@
           </svg>
         </div>
         <div>
-          <h1 class="brand-title">KosKu</h1>
-          <p class="brand-subtitle">Keuangan harian anak kos</p>
+          <span class="brand-title">KosKu</span>
+          <p class="brand-subtitle">Keuangan anak kos</p>
         </div>
       </div>
 
-      <button type="button" id="install-btn" class="install-btn" hidden>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12" />
-          <path d="m7 10 5 5 5-5" />
-          <path d="M5 21h14" />
-        </svg>
-        <span>Install</span>
+      <nav class="sidebar-nav" aria-label="Menu Sidebar">
+        <button type="button" class="nav-item is-active" data-page="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.8" />
+            <rect x="14" y="3" width="7" height="7" rx="1.8" />
+            <rect x="3" y="14" width="7" height="7" rx="1.8" />
+            <rect x="14" y="14" width="7" height="7" rx="1.8" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item nav-income" data-page="pemasukan">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v8" />
+            <path d="m8.5 12.5 3.5 3.5 3.5-3.5" />
+          </svg>
+          <span>Pemasukan</span>
+        </button>
+
+        <button type="button" class="nav-item nav-expense" data-page="pengeluaran">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 16V8" />
+            <path d="m8.5 11.5 3.5-3.5 3.5 3.5" />
+          </svg>
+          <span>Pengeluaran</span>
+        </button>
+
+        <button type="button" class="nav-item" data-page="profil">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+          </svg>
+          <span>Profil</span>
+        </button>
+      </nav>
+
+      <button type="button" class="sidebar-profile" data-goto="profil">
+        <span id="sidebar-avatar" class="mini-avatar" aria-hidden="true">AK</span>
+        <span class="sidebar-profile-text">
+          <span id="sidebar-user-name" class="sidebar-user-name">Anak Kos</span>
+          <span id="sidebar-user-place" class="sidebar-user-place">Atur profil &amp; budget</span>
+        </span>
       </button>
-    </header>
+    </aside>
 
-    <main class="app-main">
-      <!-- Kolom Kiri: Ringkasan & Form -->
-      <div class="primary-column">
-        <!-- Ringkasan Saldo -->
-        <section class="summary-section" aria-label="Ringkasan Saldo">
-          <div class="balance-card">
-            <div class="balance-header">
-              <span class="balance-label">Total Saldo</span>
-              <span id="balance-status" class="balance-status" aria-live="polite">Seimbang</span>
+    <!-- Area Konten Utama -->
+    <div class="app-content">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <div class="brand-mark mobile-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5 12 3l9 7.5" />
+              <path d="M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9.5" />
+              <path d="M9.5 15h5" />
+              <path d="M12 12.5v5" />
+            </svg>
+          </div>
+          <div class="header-titles">
+            <h1 id="header-title" class="header-title">KosKu</h1>
+            <p id="header-subtitle" class="header-subtitle">Keuangan harian anak kos</p>
+          </div>
+        </div>
+
+        <button type="button" id="install-btn" class="install-btn" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 21h14" />
+          </svg>
+          <span>Install</span>
+        </button>
+      </header>
+
+      <main class="app-main">
+        <!-- ===================== HALAMAN 1: DASHBOARD ===================== -->
+        <section id="page-dashboard" class="page-section is-active" aria-label="Halaman Dashboard">
+          <!-- Ringkasan Saldo -->
+          <div class="summary-section">
+            <div class="balance-card">
+              <div class="balance-header">
+                <span class="balance-label">Total Saldo</span>
+                <span id="balance-status" class="balance-status" aria-live="polite">Seimbang</span>
+              </div>
+              <p id="total-balance" class="balance-amount" aria-live="polite">Rp 0</p>
+              <p id="greeting-meta" class="balance-meta">Halo, Anak Kos</p>
+              <div class="balance-accent-line" aria-hidden="true"></div>
             </div>
-            <p id="total-balance" class="balance-amount" aria-live="polite">Rp 0</p>
-            <div class="balance-accent-line" aria-hidden="true"></div>
+
+            <div class="stats-grid">
+              <article class="stat-card stat-income">
+                <div class="stat-top">
+                  <span class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 5v14" />
+                      <path d="m6 13 6 6 6-6" />
+                    </svg>
+                  </span>
+                  <span class="stat-label">Total Pemasukan</span>
+                </div>
+                <p id="total-income" class="stat-amount">Rp 0</p>
+              </article>
+
+              <article class="stat-card stat-expense">
+                <div class="stat-top">
+                  <span class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 19V5" />
+                      <path d="m6 11 6-6 6 6" />
+                    </svg>
+                  </span>
+                  <span class="stat-label">Total Pengeluaran</span>
+                </div>
+                <p id="total-expense" class="stat-amount">Rp 0</p>
+              </article>
+            </div>
           </div>
 
-          <div class="stats-grid">
-            <article class="stat-card stat-income">
-              <div class="stat-top">
-                <span class="stat-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 5v14" />
-                    <path d="m6 13 6 6 6-6" />
-                  </svg>
-                </span>
-                <span class="stat-label">Total Pemasukan</span>
-              </div>
-              <p id="total-income" class="stat-amount">Rp 0</p>
-            </article>
+          <!-- Tombol Aksi Cepat -->
+          <div class="quick-actions" aria-label="Pintasan Tambah Transaksi Cepat">
+            <button type="button" id="quick-income-btn" class="quick-btn quick-btn-income">
+              <span class="quick-btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+              </span>
+              <span>Tambah Pemasukan</span>
+            </button>
 
-            <article class="stat-card stat-expense">
-              <div class="stat-top">
-                <span class="stat-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 19V5" />
-                    <path d="m6 11 6-6 6 6" />
-                  </svg>
-                </span>
-                <span class="stat-label">Total Pengeluaran</span>
-              </div>
-              <p id="total-expense" class="stat-amount">Rp 0</p>
-            </article>
+            <button type="button" id="quick-expense-btn" class="quick-btn quick-btn-expense">
+              <span class="quick-btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                </svg>
+              </span>
+              <span>Tambah Pengeluaran</span>
+            </button>
           </div>
+
+          <!-- Progress Budget Bulanan -->
+          <section class="card budget-card" aria-labelledby="budget-heading">
+            <div class="budget-header">
+              <div>
+                <h2 id="budget-heading" class="section-title">Progress Budget Bulanan</h2>
+                <p id="budget-month-label" class="card-subtitle">Bulan ini</p>
+              </div>
+              <span id="budget-status-badge" class="status-pill is-neutral">Belum Diatur</span>
+            </div>
+
+            <div class="budget-progress-wrap">
+              <div class="budget-numbers">
+                <span id="budget-summary-text" class="budget-spent">Rp 0 / Rp 0</span>
+                <span id="budget-percent-text" class="budget-percent">0%</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-labelledby="budget-heading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budget-progressbar">
+                <div id="budget-progress-fill" class="progress-fill is-safe" style="width: 0%;"></div>
+              </div>
+              <div class="budget-footer">
+                <p id="budget-note" class="budget-note">Atur target budget bulanan di halaman Profil untuk memantau pengeluaranmu.</p>
+                <button type="button" id="budget-setup-btn" class="text-link-btn" data-goto="profil">Atur Budget →</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Grafik Tracker Keuangan -->
+          <div class="charts-grid">
+            <section class="card chart-card" aria-labelledby="donut-chart-heading">
+              <div class="chart-header">
+                <div>
+                  <h2 id="donut-chart-heading" class="section-title">Komposisi Pengeluaran</h2>
+                  <p class="card-subtitle">Berdasarkan kategori</p>
+                </div>
+              </div>
+              <div class="chart-body chart-body-donut">
+                <canvas id="expense-category-chart" aria-label="Grafik donat komposisi pengeluaran per kategori" role="img"></canvas>
+                <div id="donut-empty-state" class="chart-empty" hidden>
+                  <p class="chart-empty-title">Belum ada data pengeluaran</p>
+                  <p class="chart-empty-desc">Tambahkan pengeluaran untuk melihat komposisi kategori.</p>
+                </div>
+              </div>
+              <ul id="donut-legend" class="donut-legend" aria-label="Legenda kategori pengeluaran"></ul>
+            </section>
+
+            <section class="card chart-card" aria-labelledby="bar-chart-heading">
+              <div class="chart-header">
+                <div>
+                  <h2 id="bar-chart-heading" class="section-title">Pemasukan vs Pengeluaran</h2>
+                  <p class="card-subtitle">Perbandingan total arus kas</p>
+                </div>
+              </div>
+              <div class="chart-body chart-body-bar">
+                <canvas id="cashflow-bar-chart" aria-label="Grafik batang perbandingan total pemasukan dan pengeluaran" role="img"></canvas>
+                <div id="bar-empty-state" class="chart-empty" hidden>
+                  <p class="chart-empty-title">Belum ada transaksi</p>
+                  <p class="chart-empty-desc">Catat transaksi pertama untuk melihat grafik perbandingan.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Riwayat Singkat (5 Transaksi Terakhir) -->
+          <section class="card history-card" aria-labelledby="recent-history-heading">
+            <div class="history-header">
+              <div class="history-title-wrap">
+                <h2 id="recent-history-heading" class="section-title">Riwayat Singkat</h2>
+                <span class="count-badge" id="dashboard-recent-count">0</span>
+              </div>
+              <span class="card-subtitle">5 terakhir</span>
+            </div>
+
+            <ul id="dashboard-transaction-list" class="transaction-list" aria-live="polite"></ul>
+
+            <div id="dashboard-empty-state" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 7h16" />
+                  <path d="M6 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" />
+                  <rect x="4" y="7" width="16" height="14" rx="2" />
+                  <path d="M9 12h6" />
+                  <path d="M9 16h4" />
+                </svg>
+              </div>
+              <p class="empty-title">Belum ada transaksi</p>
+              <p class="empty-desc">Gunakan tombol cepat di atas untuk mencatat pemasukan atau pengeluaran pertamamu.</p>
+            </div>
+
+            <div class="history-links">
+              <button type="button" class="link-pill is-income" data-goto="pemasukan">
+                <span>Lihat Pemasukan</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="link-pill is-expense" data-goto="pengeluaran">
+                <span>Lihat Pengeluaran</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
         </section>
 
-        <!-- Form Tambah Transaksi -->
-        <section class="card form-card" aria-labelledby="form-heading">
-          <h2 id="form-heading" class="section-title">Tambah Transaksi</h2>
-
-          <form id="transaction-form" novalidate>
-            <!-- Pilihan Jenis Transaksi -->
-            <fieldset class="type-fieldset">
-              <legend class="sr-only">Jenis Transaksi</legend>
-              <div class="type-toggle">
-                <label class="type-option expense-option">
-                  <input type="radio" name="type" value="pengeluaran" checked>
-                  <span>Pengeluaran</span>
-                </label>
-                <label class="type-option income-option">
-                  <input type="radio" name="type" value="pemasukan">
-                  <span>Pemasukan</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <!-- Judul / Keterangan -->
-            <div class="form-group">
-              <label for="title-input">Judul / Keterangan</label>
-              <input
-                type="text"
-                id="title-input"
-                name="title"
-                maxlength="60"
-                placeholder="Contoh: Makan siang, Uang bulanan, Listrik/WiFi"
-                autocomplete="off"
-                required
-              >
+        <!-- ===================== HALAMAN 2: PEMASUKAN ===================== -->
+        <section id="page-pemasukan" class="page-section" aria-label="Halaman Pemasukan" hidden>
+          <div class="page-summary-card is-income">
+            <div>
+              <p class="page-summary-label">Total Pemasukan</p>
+              <p id="income-page-total" class="page-summary-amount">Rp 0</p>
             </div>
+            <div class="page-summary-stats">
+              <div class="mini-stat">
+                <span class="mini-stat-label">Bulan Ini</span>
+                <strong id="income-page-month">Rp 0</strong>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">Transaksi</span>
+                <strong id="income-page-count-meta">0 item</strong>
+              </div>
+            </div>
+          </div>
 
-            <!-- Nominal & Tanggal -->
-            <div class="form-row">
-              <div class="form-group">
-                <label for="amount-input">Jumlah Nominal</label>
-                <div class="currency-input">
-                  <span class="currency-prefix" aria-hidden="true">Rp</span>
+          <div class="page-two-col">
+            <section class="card form-card" aria-labelledby="income-form-heading">
+              <h2 id="income-form-heading" class="section-title">Tambah Pemasukan</h2>
+              <form id="income-form" novalidate>
+                <div class="form-group">
+                  <label for="income-title">Judul / Keterangan</label>
                   <input
-                    type="number"
-                    id="amount-input"
-                    name="amount"
-                    min="1"
-                    step="1"
-                    inputmode="numeric"
-                    placeholder="50000"
+                    type="text"
+                    id="income-title"
+                    name="title"
+                    maxlength="60"
+                    placeholder="Contoh: Kiriman bulanan, Fee desain, Bonus"
+                    autocomplete="off"
                     required
                   >
                 </div>
-                <p id="amount-preview" class="field-hint" aria-live="polite"></p>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="income-amount">Jumlah Nominal</label>
+                    <div class="currency-input">
+                      <span class="currency-prefix" aria-hidden="true">Rp</span>
+                      <input
+                        type="number"
+                        id="income-amount"
+                        name="amount"
+                        min="1"
+                        step="1"
+                        inputmode="numeric"
+                        placeholder="500000"
+                        required
+                      >
+                    </div>
+                    <p id="income-amount-preview" class="field-hint" aria-live="polite"></p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="income-date">Tanggal</label>
+                    <input type="date" id="income-date" name="date" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="income-category">Kategori Pemasukan</label>
+                  <div class="select-wrapper">
+                    <select id="income-category" name="category" required>
+                      <option value="Uang Bulanan">Uang Bulanan</option>
+                      <option value="Gaji/Freelance">Gaji/Freelance</option>
+                      <option value="Bonus/Hadiah">Bonus/Hadiah</option>
+                      <option value="Lainnya">Lainnya</option>
+                    </select>
+                    <svg class="select-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+                </div>
+
+                <p id="income-form-error" class="form-error" role="alert" hidden></p>
+
+                <button type="submit" class="submit-btn is-income">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14" />
+                    <path d="M5 12h14" />
+                  </svg>
+                  <span>Simpan Pemasukan</span>
+                </button>
+              </form>
+            </section>
+
+            <section class="card history-card" aria-labelledby="income-history-heading">
+              <div class="history-header">
+                <div class="history-title-wrap">
+                  <h2 id="income-history-heading" class="section-title">Riwayat Pemasukan</h2>
+                  <span id="income-list-count" class="count-badge">0</span>
+                </div>
               </div>
 
-              <div class="form-group">
-                <label for="date-input">Tanggal</label>
-                <input
-                  type="date"
-                  id="date-input"
-                  name="date"
-                  required
-                >
+              <ul id="income-transaction-list" class="transaction-list" aria-live="polite"></ul>
+
+              <div id="income-empty-state" class="empty-state">
+                <div class="empty-icon is-income" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8v8" />
+                    <path d="m8.5 12.5 3.5 3.5 3.5-3.5" />
+                  </svg>
+                </div>
+                <p class="empty-title">Belum ada pemasukan</p>
+                <p class="empty-desc">Catat uang bulanan, gaji, freelance, atau hadiah yang masuk.</p>
               </div>
-            </div>
-
-            <!-- Kategori -->
-            <div class="form-group">
-              <label for="category-input">Kategori</label>
-              <div class="select-wrapper">
-                <select id="category-input" name="category" required>
-                  <option value="Makan & Minum">Makan &amp; Minum</option>
-                  <option value="Transport">Transport</option>
-                  <option value="Kebutuhan Kos">Kebutuhan Kos</option>
-                  <option value="Hiburan">Hiburan</option>
-                  <option value="Uang Bulanan">Uang Bulanan</option>
-                  <option value="Lainnya">Lainnya</option>
-                </select>
-                <svg class="select-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </div>
-            </div>
-
-            <p id="form-error" class="form-error" role="alert" hidden></p>
-
-            <button type="submit" id="submit-btn" class="submit-btn is-expense">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 5v14" />
-                <path d="M5 12h14" />
-              </svg>
-              <span>Simpan Pengeluaran</span>
-            </button>
-          </form>
+            </section>
+          </div>
         </section>
+
+        <!-- ===================== HALAMAN 3: PENGELUARAN ===================== -->
+        <section id="page-pengeluaran" class="page-section" aria-label="Halaman Pengeluaran" hidden>
+          <div class="page-summary-card is-expense">
+            <div>
+              <p class="page-summary-label">Total Pengeluaran</p>
+              <p id="expense-page-total" class="page-summary-amount">Rp 0</p>
+            </div>
+            <div class="page-summary-stats">
+              <div class="mini-stat">
+                <span class="mini-stat-label">Bulan Ini</span>
+                <strong id="expense-page-month">Rp 0</strong>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">Transaksi</span>
+                <strong id="expense-page-count-meta">0 item</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-two-col">
+            <section class="card form-card" aria-labelledby="expense-form-heading">
+              <h2 id="expense-form-heading" class="section-title">Tambah Pengeluaran</h2>
+              <form id="expense-form" novalidate>
+                <div class="form-group">
+                  <label for="expense-title">Judul / Keterangan</label>
+                  <input
+                    type="text"
+                    id="expense-title"
+                    name="title"
+                    maxlength="60"
+                    placeholder="Contoh: Makan siang, Bensin, Bayar WiFi"
+                    autocomplete="off"
+                    required
+                  >
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="expense-amount">Jumlah Nominal</label>
+                    <div class="currency-input">
+                      <span class="currency-prefix" aria-hidden="true">Rp</span>
+                      <input
+                        type="number"
+                        id="expense-amount"
+                        name="amount"
+                        min="1"
+                        step="1"
+                        inputmode="numeric"
+                        placeholder="25000"
+                        required
+                      >
+                    </div>
+                    <p id="expense-amount-preview" class="field-hint" aria-live="polite"></p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="expense-date">Tanggal</label>
+                    <input type="date" id="expense-date" name="date" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="expense-category">Kategori Pengeluaran</label>
+                  <div class="select-wrapper">
+                    <select id="expense-category" name="category" required>
+                      <option value="Makan & Minum">Makan &amp; Minum</option>
+                      <option value="Transport">Transport</option>
+                      <option value="Kebutuhan Kos">Kebutuhan Kos</option>
+                      <option value="Hiburan">Hiburan</option>
+                      <option value="Tagihan/WiFi">Tagihan/WiFi</option>
+                      <option value="Lainnya">Lainnya</option>
+                    </select>
+                    <svg class="select-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+                </div>
+
+                <p id="expense-form-error" class="form-error" role="alert" hidden></p>
+
+                <button type="submit" class="submit-btn is-expense">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14" />
+                    <path d="M5 12h14" />
+                  </svg>
+                  <span>Simpan Pengeluaran</span>
+                </button>
+              </form>
+            </section>
+
+            <section class="card history-card" aria-labelledby="expense-history-heading">
+              <div class="history-header">
+                <div class="history-title-wrap">
+                  <h2 id="expense-history-heading" class="section-title">Riwayat Pengeluaran</h2>
+                  <span id="expense-list-count" class="count-badge">0</span>
+                </div>
+              </div>
+
+              <ul id="expense-transaction-list" class="transaction-list" aria-live="polite"></ul>
+
+              <div id="expense-empty-state" class="empty-state">
+                <div class="empty-icon is-expense" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 16V8" />
+                    <path d="m8.5 11.5 3.5-3.5 3.5 3.5" />
+                  </svg>
+                </div>
+                <p class="empty-title">Belum ada pengeluaran</p>
+                <p class="empty-desc">Mulai catat pengeluaran makan, transport, kos, dan tagihanmu.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ===================== HALAMAN 4: PROFIL ===================== -->
+        <section id="page-profil" class="page-section" aria-label="Halaman Profil" hidden>
+          <div class="profile-hero-card">
+            <div id="profile-avatar" class="profile-avatar" aria-hidden="true">AK</div>
+            <div class="profile-hero-info">
+              <h2 id="profile-display-name" class="profile-hero-name">Anak Kos</h2>
+              <p id="profile-display-place" class="profile-hero-place">Kos / Kampus belum diatur</p>
+              <div class="profile-badges">
+                <span class="profile-chip">
+                  Budget: <strong id="profile-display-budget">Belum diatur</strong>
+                </span>
+                <span class="profile-chip">
+                  Total Catatan: <strong id="profile-display-tx-count">0</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-two-col">
+            <section class="card form-card" aria-labelledby="profile-form-heading">
+              <h2 id="profile-form-heading" class="section-title">Pengaturan Profil &amp; Budget</h2>
+              <form id="profile-form" novalidate>
+                <div class="form-group">
+                  <label for="profile-name-input">Nama Pengguna</label>
+                  <input
+                    type="text"
+                    id="profile-name-input"
+                    name="name"
+                    maxlength="40"
+                    placeholder="Contoh: Budi Santoso"
+                    autocomplete="name"
+                    required
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="profile-place-input">Nama Kos / Kampus</label>
+                  <input
+                    type="text"
+                    id="profile-place-input"
+                    name="place"
+                    maxlength="60"
+                    placeholder="Contoh: Kos Melati / Univ. Indonesia"
+                    autocomplete="organization"
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="profile-budget-input">Target Budget Pengeluaran Bulanan</label>
+                  <div class="currency-input">
+                    <span class="currency-prefix" aria-hidden="true">Rp</span>
+                    <input
+                      type="number"
+                      id="profile-budget-input"
+                      name="monthlyBudget"
+                      min="0"
+                      step="1"
+                      inputmode="numeric"
+                      placeholder="1500000"
+                    >
+                  </div>
+                  <p id="profile-budget-preview" class="field-hint" aria-live="polite"></p>
+                </div>
+
+                <p id="profile-form-error" class="form-error" role="alert" hidden></p>
+
+                <button type="submit" class="submit-btn is-primary">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12l5 5L20 7" />
+                  </svg>
+                  <span>Simpan Profil</span>
+                </button>
+              </form>
+            </section>
+
+            <section class="card data-card" aria-labelledby="data-management-heading">
+              <h2 id="data-management-heading" class="section-title">Kelola Data Lokal</h2>
+              <p class="data-desc">
+                Semua data transaksi dan profil disimpan secara lokal di perangkatmu menggunakan <code>localStorage</code>. Ekspor cadangan secara berkala agar data tetap aman.
+              </p>
+
+              <div class="data-actions">
+                <button type="button" id="export-data-btn" class="action-card-btn is-export">
+                  <span class="action-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3v12" />
+                      <path d="m7 10 5 5 5-5" />
+                      <path d="M5 21h14" />
+                    </svg>
+                  </span>
+                  <span class="action-card-text">
+                    <strong>Export Data (JSON)</strong>
+                    <span>Unduh cadangan profil dan seluruh transaksi</span>
+                  </span>
+                </button>
+
+                <button type="button" id="reset-data-btn" class="action-card-btn is-danger">
+                  <span class="action-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 7h16" />
+                      <path d="M10 11v6" />
+                      <path d="M14 11v6" />
+                      <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" />
+                      <path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+                    </svg>
+                  </span>
+                  <span class="action-card-text">
+                    <strong>Reset Semua Data</strong>
+                    <span>Hapus permanen semua catatan dan reset profil</span>
+                  </span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Bar (Mobile) -->
+  <nav class="bottom-nav" aria-label="Navigasi Bawah">
+    <button type="button" class="bottom-nav-item is-active" data-page="dashboard" aria-current="page">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.8" />
+        <rect x="14" y="3" width="7" height="7" rx="1.8" />
+        <rect x="3" y="14" width="7" height="7" rx="1.8" />
+        <rect x="14" y="14" width="7" height="7" rx="1.8" />
+      </svg>
+      <span>Dashboard</span>
+    </button>
+
+    <button type="button" class="bottom-nav-item nav-income" data-page="pemasukan">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v8" />
+        <path d="m8.5 12.5 3.5 3.5 3.5-3.5" />
+      </svg>
+      <span>Pemasukan</span>
+    </button>
+
+    <button type="button" class="bottom-nav-item nav-expense" data-page="pengeluaran">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 16V8" />
+        <path d="m8.5 11.5 3.5-3.5 3.5 3.5" />
+      </svg>
+      <span>Pengeluaran</span>
+    </button>
+
+    <button type="button" class="bottom-nav-item" data-page="profil">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+      </svg>
+      <span>Profil</span>
+    </button>
+  </nav>
+
+  <!-- Modal Quick Action: Tambah Transaksi Cepat -->
+  <div id="quick-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-modal-title">
+      <div class="modal-header">
+        <div>
+          <span id="quick-modal-badge" class="status-pill">Transaksi</span>
+          <h2 id="quick-modal-title" class="modal-title">Tambah Transaksi</h2>
+        </div>
+        <button type="button" id="quick-modal-close" class="modal-close-btn" aria-label="Tutup modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
       </div>
 
-      <!-- Kolom Kanan: Daftar Riwayat Transaksi -->
-      <section class="card history-card" aria-labelledby="history-heading">
-        <div class="history-header">
-          <div class="history-title-wrap">
-            <h2 id="history-heading" class="section-title">Riwayat Transaksi</h2>
-            <span id="transaction-count" class="count-badge">0</span>
+      <form id="quick-transaction-form" novalidate>
+        <input type="hidden" id="quick-type-input" value="pengeluaran">
+
+        <div class="form-group">
+          <label for="quick-title-input">Judul / Keterangan</label>
+          <input
+            type="text"
+            id="quick-title-input"
+            name="title"
+            maxlength="60"
+            placeholder="Contoh: Makan siang"
+            autocomplete="off"
+            required
+          >
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="quick-amount-input">Jumlah Nominal</label>
+            <div class="currency-input">
+              <span class="currency-prefix" aria-hidden="true">Rp</span>
+              <input
+                type="number"
+                id="quick-amount-input"
+                name="amount"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                placeholder="50000"
+                required
+              >
+            </div>
+            <p id="quick-amount-preview" class="field-hint" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="quick-date-input">Tanggal</label>
+            <input type="date" id="quick-date-input" name="date" required>
           </div>
         </div>
 
-        <!-- Filter Riwayat -->
-        <div class="filter-bar" role="tablist" aria-label="Filter jenis transaksi">
-          <button type="button" class="filter-btn is-active" data-filter="semua" role="tab" aria-selected="true">Semua</button>
-          <button type="button" class="filter-btn" data-filter="pemasukan" role="tab" aria-selected="false">Pemasukan</button>
-          <button type="button" class="filter-btn" data-filter="pengeluaran" role="tab" aria-selected="false">Pengeluaran</button>
-        </div>
-
-        <!-- Daftar Transaksi -->
-        <ul id="transaction-list" class="transaction-list" aria-live="polite"></ul>
-
-        <!-- Tampilan Kosong -->
-        <div id="empty-state" class="empty-state">
-          <div class="empty-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 7h16" />
-              <path d="M6 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" />
-              <rect x="4" y="7" width="16" height="14" rx="2" />
-              <path d="M9 12h6" />
-              <path d="M9 16h4" />
+        <div class="form-group">
+          <label for="quick-category-input">Kategori</label>
+          <div class="select-wrapper">
+            <select id="quick-category-input" name="category" required></select>
+            <svg class="select-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
             </svg>
           </div>
-          <p id="empty-title" class="empty-title">Belum ada transaksi</p>
-          <p id="empty-desc" class="empty-desc">Mulai catat pemasukan atau pengeluaran harianmu melalui form.</p>
         </div>
-      </section>
-    </main>
+
+        <p id="quick-form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" id="quick-cancel-btn" class="secondary-btn">Batal</button>
+          <button type="submit" id="quick-submit-btn" class="submit-btn is-expense">
+            <span>Simpan Transaksi</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Reset Data -->
+  <div id="confirm-reset-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog modal-dialog-sm" role="alertdialog" aria-modal="true" aria-labelledby="reset-modal-title" aria-describedby="reset-modal-desc">
+      <div class="confirm-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+          <path d="M12 9v4" />
+          <path d="M12 17h.01" />
+        </svg>
+      </div>
+      <h2 id="reset-modal-title" class="modal-title confirm-title">Reset Semua Data?</h2>
+      <p id="reset-modal-desc" class="confirm-desc">
+        Tindakan ini akan menghapus seluruh riwayat transaksi serta mengembalikan profil dan target budget ke pengaturan awal. Data tidak dapat dikembalikan.
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-reset-cancel" class="secondary-btn">Batal</button>
+        <button type="button" id="confirm-reset-btn" class="submit-btn is-expense">Ya, Reset Semua</button>
+      </div>
+    </div>
   </div>
 
   <!-- Notifikasi Toast -->
@@ -228,7 +770,9 @@
     <button type="button" id="toast-undo-btn" class="toast-undo-btn" hidden>Urungkan</button>
   </div>
 
-  <script src="script.js"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

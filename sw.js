@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kosku-v1';
+const CACHE_NAME = 'kosku-v2';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -6,7 +6,16 @@ const ASSETS_TO_CACHE = [
   './style.css',
   './script.js',
   './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
 ];
+
+function isChartJsRequest(requestUrl) {
+  return (
+    requestUrl.hostname === 'cdn.jsdelivr.net' &&
+    requestUrl.pathname.includes('/chart.js')
+  );
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -36,7 +45,9 @@ self.addEventListener('fetch', (event) => {
   }
 
   const requestUrl = new URL(request.url);
-  if (requestUrl.origin !== self.location.origin) {
+  const isSameOrigin = requestUrl.origin === self.location.origin;
+
+  if (!isSameOrigin && !isChartJsRequest(requestUrl)) {
     return;
   }
 
@@ -48,11 +59,12 @@ self.addEventListener('fetch', (event) => {
 
       return fetch(request)
         .then((networkResponse) => {
-          if (
+          const isCacheable =
             networkResponse &&
             networkResponse.status === 200 &&
-            networkResponse.type === 'basic'
-          ) {
+            (networkResponse.type === 'basic' || networkResponse.type === 'cors');
+
+          if (isCacheable) {
             const responseClone = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => {
               cache.put(request, responseClone);
